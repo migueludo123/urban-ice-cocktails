@@ -1,0 +1,8 @@
+{
+  "name": "URBAN ICE COCKTAILS · Registro de ventas",
+  "short_name": "URBAN ICE",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090511",
+  "theme_color": "#090511"
+}

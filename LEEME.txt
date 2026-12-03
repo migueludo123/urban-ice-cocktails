@@ -1,0 +1,30 @@
+URBAN ICE COCKTAILS · Aplicación de registro de ventas
+
+CONTENIDO
+- index.html: aplicación personalizada.
+- logo-urban-ice.jpeg: logo del negocio.
+- manifest.json y sw.js: instalación como aplicación web.
+
+CATÁLOGO CARGADO
+URBAN CLASSIC:
+BUBABOOM, BLUE NIGHT, TAMPICO VIBE, DARK CITY, TROPICAL STREET,
+RED FLAG, FRESA BLOSSOM, CANDY CRUSH, URBAN BICHE e ICE.
+Precios: vaso de 12 oz $14.000 y vaso de 16 oz $17.000.
+
+URBAN PREMIUMS:
+URBAN CREAM $22.000; TROPICAL KISS $22.000;
+LULO RUSH $20.000; GOLDEN HOUR $20.000.
+Todos en vaso de 14 oz.
+
+USO
+Al registrar una venta, selecciona el granizado y el precio se carga automáticamente.
+Puedes cambiarlo manualmente si lo necesitas.
+
+INSTALACIÓN EN IPHONE
+1. Publica todos los archivos de esta carpeta en un alojamiento HTTPS.
+2. Abre la dirección en Safari.
+3. Pulsa Compartir > Añadir a pantalla de inicio.
+
+NOTA
+Los registros se guardan localmente en el navegador/dispositivo. No se sincronizan
+automáticamente con otros dispositivos. Descarga respaldos desde Reportes.
