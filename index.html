@@ -1,22 +1,249 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090511"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="URBAN ICE"><link rel="manifest" href="manifest.json"><title>URBAN ICE COCKTAILS · Ventas</title><style>
-:root{--g:#19052b;--bg:#f6f3fa;--line:#e8dff0}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#18231f;font-family:-apple-system,BlinkMacSystemFont,sans-serif;padding-bottom:80px}header{background:linear-gradient(135deg,#090511,#21052f 58%,#071b3b);color:white;padding:16px 20px 20px;border-radius:0 0 22px 22px;border-bottom:2px solid #ec20c8}.brand{font-size:20px;font-weight:800;letter-spacing:1px;display:flex;align-items:center;gap:12px}.brand img{width:58px;height:58px;object-fit:cover;border-radius:14px;border:1px solid #ec20c8;box-shadow:0 0 14px #d51bc788}.brand-name{line-height:1.15}.brand-name small{display:block;font-size:10px;letter-spacing:2px;color:#72dfff;margin-top:4px}.sub{font-size:12px;color:#c9d9d0}.metrics,.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.metric{background:#321044;padding:13px;border-radius:14px;border:1px solid #762c83}.metric small{display:block;color:#d4e2da}.metric b{font-size:20px;display:block;margin-top:5px}main{max-width:700px;margin:auto;padding:15px}.page{display:none}.page.active{display:block}h2{font-size:19px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:14px;margin:12px 0}.action{background:white;border:1px solid var(--line);border-radius:14px;padding:16px;text-align:left;font-weight:700}.action span{display:block;font-size:22px;margin-bottom:7px}label{display:block;font-size:13px;font-weight:650;margin:12px 0 6px}input,select{width:100%;padding:12px;border:1px solid #d8e1db;border-radius:10px;font-size:16px;background:white}.row{display:flex;gap:9px}.row>div{flex:1}button{border:0;border-radius:10px;padding:12px;font-weight:700}.primary{background:linear-gradient(90deg,#7a0c9e,#152f91);color:white;width:100%;margin-top:15px}.secondary{background:#f1e6f7;color:var(--g)}.danger{background:#fff0f0;color:#a33}.entry,.line{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.muted{font-size:12px;color:#748078}.empty{text-align:center;padding:18px;color:#748078}nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:7px 3px calc(7px + env(safe-area-inset-bottom))}nav button{background:transparent;color:#758078;font-size:10px;padding:6px 1px}nav button b{display:block;font-size:19px}nav button.active{color:#8a16a8;background:#f6eafa}
-</style></head><body><header><div class="brand"><img src="logo-urban-ice.jpeg" alt="Logo URBAN ICE COCKTAILS"><span class="brand-name">URBAN ICE<small>COCKTAILS</small></span></div><div class="sub">Control de ventas y gastos</div><div class="metrics"><div class="metric"><small>Ventas de hoy</small><b id="todaySales">$0</b></div><div class="metric"><small>Balance de hoy</small><b id="todayBalance">$0</b></div></div></header><main>
+:root{--g:#19052b;--bg:#f6f3fa;--line:#e8dff0}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#18231f;font-family:-apple-system,BlinkMacSystemFont,sans-serif;padding-bottom:80px}header{background:linear-gradient(135deg,#090511,#21052f 58%,#071b3b);color:white;padding:16px 20px 20px;border-radius:0 0 22px 22px;border-bottom:2px solid #ec20c8}.brand{font-size:20px;font-weight:800;letter-spacing:1px;display:flex;align-items:center;gap:12px}.brand img{width:58px;height:58px;object-fit:cover;border-radius:14px;border:1px solid #ec20c8;box-shadow:0 0 14px #d51bc788}.brand-name{line-height:1.15}.brand-name small{display:block;font-size:10px;letter-spacing:2px;color:#72dfff;margin-top:4px}.sub{font-size:12px;color:#c9d9d0}.metrics,.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.metric{background:#321044;padding:13px;border-radius:14px;border:1px solid #762c83}.metric small{display:block;color:#d4e2da}.metric b{font-size:20px;display:block;margin-top:5px}main{max-width:700px;margin:auto;padding:15px}.page{display:none}.page.active{display:block}h2{font-size:19px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:14px;margin:12px 0}.action{background:white;border:1px solid var(--line);border-radius:14px;padding:16px;text-align:left;font-weight:700}.action span{display:block;font-size:22px;margin-bottom:7px}label{display:block;font-size:13px;font-weight:650;margin:12px 0 6px}input,select{width:100%;padding:12px;border:1px solid #d8e1db;border-radius:10px;font-size:16px;background:white}.row{display:flex;gap:9px}.row>div{flex:1}button{border:0;border-radius:10px;padding:12px;font-weight:700;cursor:pointer}.primary{background:linear-gradient(90deg,#7a0c9e,#152f91);color:white;width:100%;margin-top:15px}.secondary{background:#f1e6f7;color:var(--g)}.danger{background:#fff0f0;color:#a33}.entry,.line{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.muted{font-size:12px;color:#748078}.empty{text-align:center;padding:18px;color:#748078}nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:7px 3px calc(7px + env(safe-area-inset-bottom))}nav button{background:transparent;color:#758078;font-size:10px;padding:6px 1px}nav button b{display:block;font-size:19px}nav button.active{color:#8a16a8;background:#f6eafa}#lockScreen{position:fixed;inset:0;background:linear-gradient(135deg,#090511,#21052f 58%,#071b3b);color:white;display:flex;align-items:center;justify-content:center;padding:20px;z-index:999}.lock-box{width:100%;max-width:380px;background:#1d092b;border:1px solid #762c83;border-radius:18px;padding:22px}.lock-box input{color:#18231f;margin-top:8px}.status-pill{display:inline-block;font-size:11px;padding:4px 8px;border-radius:999px;background:#251036;color:#72dfff;margin-top:8px}
+</style></head><body>
+<div id="lockScreen"><div class="lock-box"><div class="brand"><img src="logo-urban-ice.jpeg" alt="Logo URBAN ICE COCKTAILS"><span class="brand-name">URBAN ICE<small>COCKTAILS</small></span></div><p class="sub" style="margin-top:12px">Ingresa el PIN de acceso para ver y registrar movimientos del negocio.</p><label style="color:#fff">PIN de acceso</label><input id="pinInput" type="password" inputmode="numeric" placeholder="••••" onkeydown="if(event.key==='Enter')unlockApp()"><button class="primary" onclick="unlockApp()">Entrar</button><div id="pinMsg" class="muted" style="color:#ff9eb5;margin-top:8px"></div></div></div>
+<header><div class="brand"><img src="logo-urban-ice.jpeg" alt="Logo URBAN ICE COCKTAILS"><span class="brand-name">URBAN ICE<small>COCKTAILS</small></span></div><div class="sub">Control de ventas y gastos <span id="syncStatus" class="status-pill">Sincronizando...</span></div><div class="metrics"><div class="metric"><small>Ventas de hoy</small><b id="todaySales">$0</b></div><div class="metric"><small>Balance de hoy</small><b id="todayBalance">$0</b></div></div></header><main>
 <section id="home" class="page active"><h2>Resumen</h2><div class="card"><div class="line"><span>Ventas del mes</span><b id="monthSales">$0</b></div><div class="line"><span>Gastos del mes</span><b id="monthExpenses">$0</b></div><div class="line"><span>Balance del mes</span><b id="monthBalance">$0</b></div><p class="muted">Balance = ventas registradas menos gastos registrados; no equivale necesariamente a utilidad neta.</p></div><h2>Accesos rápidos</h2><div class="actions"><button class="action" onclick="show('sale')"><span>＋</span>Registrar venta</button><button class="action" onclick="show('expense')"><span>↘</span>Registrar gasto</button><button class="action" onclick="show('inventory')"><span>▦</span>Inventario</button><button class="action" onclick="show('reports')"><span>▤</span>Reportes</button></div><div class="card"><b>Movimientos recientes</b><div id="recent" class="muted">Todavía no hay movimientos.</div></div></section>
-<section id="sale" class="page"><h2>Registrar venta</h2><div class="card"><label>Granizado</label><select id="sp"><option value="">Selecciona un granizado</option><optgroup label="URBAN CLASSIC · 12 oz ($14.000) y 16 oz ($17.000)"><option value="BUBABOOM|12 oz" data-price="14000">BUBABOOM · 12 oz — $14.000</option><option value="BUBABOOM|16 oz" data-price="17000">BUBABOOM · 16 oz — $17.000</option><option value="BLUE NIGHT|12 oz" data-price="14000">BLUE NIGHT · 12 oz — $14.000</option><option value="BLUE NIGHT|16 oz" data-price="17000">BLUE NIGHT · 16 oz — $17.000</option><option value="TAMPICO VIBE|12 oz" data-price="14000">TAMPICO VIBE · 12 oz — $14.000</option><option value="TAMPICO VIBE|16 oz" data-price="17000">TAMPICO VIBE · 16 oz — $17.000</option><option value="DARK CITY|12 oz" data-price="14000">DARK CITY · 12 oz — $14.000</option><option value="DARK CITY|16 oz" data-price="17000">DARK CITY · 16 oz — $17.000</option><option value="TROPICAL STREET|12 oz" data-price="14000">TROPICAL STREET · 12 oz — $14.000</option><option value="TROPICAL STREET|16 oz" data-price="17000">TROPICAL STREET · 16 oz — $17.000</option><option value="RED FLAG|12 oz" data-price="14000">RED FLAG · 12 oz — $14.000</option><option value="RED FLAG|16 oz" data-price="17000">RED FLAG · 16 oz — $17.000</option><option value="FRESA BLOSSOM|12 oz" data-price="14000">FRESA BLOSSOM · 12 oz — $14.000</option><option value="FRESA BLOSSOM|16 oz" data-price="17000">FRESA BLOSSOM · 16 oz — $17.000</option><option value="CANDY CRUSH|12 oz" data-price="14000">CANDY CRUSH · 12 oz — $14.000</option><option value="CANDY CRUSH|16 oz" data-price="17000">CANDY CRUSH · 16 oz — $17.000</option><option value="URBAN BICHE|12 oz" data-price="14000">URBAN BICHE · 12 oz — $14.000</option><option value="URBAN BICHE|16 oz" data-price="17000">URBAN BICHE · 16 oz — $17.000</option><option value="ICE|12 oz" data-price="14000">ICE · 12 oz — $14.000</option><option value="ICE|16 oz" data-price="17000">ICE · 16 oz — $17.000</option></optgroup><optgroup label="URBAN PREMIUMS · vaso de 14 oz"><option value="URBAN CREAM|14 oz" data-price="22000">URBAN CREAM · 14 oz — $22.000</option><option value="TROPICAL KISS|14 oz" data-price="22000">TROPICAL KISS · 14 oz — $22.000</option><option value="LULO RUSH|14 oz" data-price="20000">LULO RUSH · 14 oz — $20.000</option><option value="GOLDEN HOUR|14 oz" data-price="20000">GOLDEN HOUR · 14 oz — $20.000</option></optgroup></select><div class="row"><div><label>Cantidad</label><input id="sq" type="number" min="1" value="1"></div><div><label>Precio unitario (COP)</label><input id="sv" type="number" min="0" placeholder="Se carga automáticamente"></div></div><div class="row"><div><label>Forma de pago</label><select id="pay"><option>Efectivo</option><option>Nequi</option><option>Daviplata</option><option>Transferencia</option><option>Tarjeta</option><option>Otro</option></select></div><div><label>Fecha</label><input id="sd" type="date"></div></div><button class="primary" onclick="addSale()">Guardar venta</button></div><div class="card"><b>Ventas registradas</b><div id="salesList"></div></div></section>
-<section id="expense" class="page"><h2>Registrar gasto</h2><div class="card"><label>Descripción</label><input id="en" placeholder="Ej. Compra de vasos"><div class="row"><div><label>Categoría</label><select id="ec"><option>Insumos</option><option>Arriendo</option><option>Publicidad</option><option>Aseo</option><option>Personal</option><option>Servicios</option><option>Adecuaciones</option><option>Transporte</option><option>Otros</option></select></div><div><label>Valor (COP)</label><input id="ev" type="number" min="0" placeholder="0"></div></div><label>Fecha</label><input id="ed" type="date"><button class="primary" onclick="addExpense()">Guardar gasto</button></div><div class="card"><b>Gastos registrados</b><div id="expensesList"></div></div></section>
+<section id="sale" class="page"><h2>Registrar venta</h2><div class="card"><label>Registrado por</label><input id="sby" placeholder="Ej. Miguel, Valentina o nombre del trabajador"><label>Granizado</label><select id="sp"><option value="">Selecciona un granizado</option><optgroup label="URBAN CLASSIC · 12 oz ($14.000) y 16 oz ($17.000)"><option value="BUBABOOM|12 oz" data-price="14000">BUBABOOM · 12 oz — $14.000</option><option value="BUBABOOM|16 oz" data-price="17000">BUBABOOM · 16 oz — $17.000</option><option value="BLUE NIGHT|12 oz" data-price="14000">BLUE NIGHT · 12 oz — $14.000</option><option value="BLUE NIGHT|16 oz" data-price="17000">BLUE NIGHT · 16 oz — $17.000</option><option value="TAMPICO VIBE|12 oz" data-price="14000">TAMPICO VIBE · 12 oz — $14.000</option><option value="TAMPICO VIBE|16 oz" data-price="17000">TAMPICO VIBE · 16 oz — $17.000</option><option value="DARK CITY|12 oz" data-price="14000">DARK CITY · 12 oz — $14.000</option><option value="DARK CITY|16 oz" data-price="17000">DARK CITY · 16 oz — $17.000</option><option value="TROPICAL STREET|12 oz" data-price="14000">TROPICAL STREET · 12 oz — $14.000</option><option value="TROPICAL STREET|16 oz" data-price="17000">TROPICAL STREET · 16 oz — $17.000</option><option value="RED FLAG|12 oz" data-price="14000">RED FLAG · 12 oz — $14.000</option><option value="RED FLAG|16 oz" data-price="17000">RED FLAG · 16 oz — $17.000</option><option value="FRESA BLOSSOM|12 oz" data-price="14000">FRESA BLOSSOM · 12 oz — $14.000</option><option value="FRESA BLOSSOM|16 oz" data-price="17000">FRESA BLOSSOM · 16 oz — $17.000</option><option value="CANDY CRUSH|12 oz" data-price="14000">CANDY CRUSH · 12 oz — $14.000</option><option value="CANDY CRUSH|16 oz" data-price="17000">CANDY CRUSH · 16 oz — $17.000</option><option value="URBAN BICHE|12 oz" data-price="14000">URBAN BICHE · 12 oz — $14.000</option><option value="URBAN BICHE|16 oz" data-price="17000">URBAN BICHE · 16 oz — $17.000</option><option value="ICE|12 oz" data-price="14000">ICE · 12 oz — $14.000</option><option value="ICE|16 oz" data-price="17000">ICE · 16 oz — $17.000</option></optgroup><optgroup label="URBAN PREMIUMS · vaso de 14 oz"><option value="URBAN CREAM|14 oz" data-price="22000">URBAN CREAM · 14 oz — $22.000</option><option value="TROPICAL KISS|14 oz" data-price="22000">TROPICAL KISS · 14 oz — $22.000</option><option value="LULO RUSH|14 oz" data-price="20000">LULO RUSH · 14 oz — $20.000</option><option value="GOLDEN HOUR|14 oz" data-price="20000">GOLDEN HOUR · 14 oz — $20.000</option></optgroup></select><div class="row"><div><label>Cantidad</label><input id="sq" type="number" min="1" value="1"></div><div><label>Precio unitario (COP)</label><input id="sv" type="number" min="0" placeholder="Se carga automáticamente"></div></div><div class="row"><div><label>Forma de pago</label><select id="pay"><option>Efectivo</option><option>Nequi</option><option>Daviplata</option><option>Transferencia</option><option>Tarjeta</option><option>Otro</option></select></div><div><label>Fecha</label><input id="sd" type="date"></div></div><button class="primary" onclick="addSale()">Guardar venta</button></div><div class="card"><b>Ventas registradas</b><div id="salesList"></div></div></section>
+<section id="expense" class="page"><h2>Registrar gasto</h2><div class="card"><label>Registrado por</label><input id="eby" placeholder="Ej. Miguel, Valentina o nombre del trabajador"><label>Descripción</label><input id="en" placeholder="Ej. Compra de vasos"><div class="row"><div><label>Categoría</label><select id="ec"><option>Insumos</option><option>Arriendo</option><option>Publicidad</option><option>Aseo</option><option>Personal</option><option>Servicios</option><option>Adecuaciones</option><option>Transporte</option><option>Otros</option></select></div><div><label>Valor (COP)</label><input id="ev" type="number" min="0" placeholder="0"></div></div><label>Fecha</label><input id="ed" type="date"><button class="primary" onclick="addExpense()">Guardar gasto</button></div><div class="card"><b>Gastos registrados</b><div id="expensesList"></div></div></section>
 <section id="inventory" class="page"><h2>Inventario</h2><div class="card"><label>Producto</label><input id="pn" placeholder="Ej. Vaso 14 oz"><div class="row"><div><label>Existencias</label><input id="pq" type="number" min="0" placeholder="0"></div><div><label>Costo unitario (COP)</label><input id="pc" type="number" min="0" placeholder="0"></div></div><button class="primary" onclick="addProduct()">Agregar producto</button></div><div class="card"><b>Productos</b><div id="productsList"></div></div></section>
-<section id="reports" class="page"><h2>Reportes y respaldo</h2><div class="card"><div class="line"><span>Total histórico ventas</span><b id="allSales">$0</b></div><div class="line"><span>Total histórico gastos</span><b id="allExpenses">$0</b></div><div class="line"><span>Balance histórico</span><b id="allBalance">$0</b></div></div><div class="card"><b>Copia de seguridad</b><p class="muted">Los datos quedan guardados en este navegador y dispositivo. Descarga respaldos periódicamente.</p><button class="primary" onclick="backup()">Descargar respaldo JSON</button><label>Restaurar respaldo JSON</label><input type="file" id="restoreFile" accept="application/json"><button class="secondary" style="width:100%;margin-top:10px" onclick="restore()">Restaurar</button><p class="muted">También puedes exportar los movimientos a Excel mediante CSV.</p><button class="secondary" style="width:100%" onclick="csv()">Exportar CSV</button></div></section></main>
+<section id="reports" class="page"><h2>Reportes y respaldo</h2><div class="card"><div class="line"><span>Total histórico ventas</span><b id="allSales">$0</b></div><div class="line"><span>Total histórico gastos</span><b id="allExpenses">$0</b></div><div class="line"><span>Balance histórico</span><b id="allBalance">$0</b></div><button class="secondary" style="width:100%;margin-top:12px" onclick="lockApp()">Bloquear pantalla / Cerrar PIN</button></div><div class="card"><b>Copia de seguridad</b><p class="muted">Los datos se sincronizan en la nube y tienen respaldo local. Descarga copias periódicas.</p><button class="primary" onclick="backup()">Descargar respaldo JSON</button><label>Restaurar respaldo JSON</label><input type="file" id="restoreFile" accept="application/json"><button class="secondary" style="width:100%;margin-top:10px" onclick="restore()">Restaurar</button><p class="muted">También puedes exportar los movimientos a Excel mediante CSV.</p><button class="secondary" style="width:100%" onclick="csv()">Exportar CSV</button></div></section></main>
 <nav><button class="active" data-p="home" onclick="show('home')"><b>⌂</b>Inicio</button><button data-p="sale" onclick="show('sale')"><b>＋</b>Ventas</button><button data-p="expense" onclick="show('expense')"><b>↘</b>Gastos</button><button data-p="inventory" onclick="show('inventory')"><b>▦</b>Inventario</button><button data-p="reports" onclick="show('reports')"><b>▤</b>Reportes</button></nav>
-<script>
-const K='urban_app_v1';let db=JSON.parse(localStorage.getItem(K)||'{"sales":[],"expenses":[],"products":[]}');const $=id=>document.getElementById(id),today=()=>new Date().toLocaleDateString('en-CA'),money=n=>new Intl.NumberFormat('es-CO',{style:'currency',currency:'COP',maximumFractionDigits:0}).format(n||0);$('sd').value=today();$('ed').value=today();$('sp').addEventListener('change',()=>{let o=$('sp').selectedOptions[0];$('sv').value=o?.dataset.price||''});
-function persist(){localStorage.setItem(K,JSON.stringify(db));render()}function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.p===id));render();scrollTo(0,0)}
-function addSale(){let product=$('sp').value.trim().replace('|',' · '),qty=+$('sq').value,price=+$('sv').value;if(!product||qty<1||!$('sv').value){alert('Completa producto, cantidad y precio.');return}db.sales.unshift({id:Date.now(),product,qty,price,total:qty*price,payment:$('pay').value,date:$('sd').value||today()});$('sp').value='';$('sq').value=1;$('sv').value='';persist();alert('Venta guardada.')}
-function addExpense(){let name=$('en').value.trim(),amount=+$('ev').value;if(!name||!$('ev').value){alert('Completa descripción y valor.');return}db.expenses.unshift({id:Date.now(),name,category:$('ec').value,amount,date:$('ed').value||today()});$('en').value='';$('ev').value='';persist();alert('Gasto guardado.')}
-function addProduct(){let name=$('pn').value.trim(),qty=+$('pq').value,cost=+$('pc').value;if(!name||!$('pq').value){alert('Completa producto y existencias.');return}db.products.push({id:Date.now(),name,qty,cost});$('pn').value='';$('pq').value='';$('pc').value='';persist()}
-function remove(type,id){if(confirm('¿Eliminar este registro?')){db[type]=db[type].filter(x=>x.id!==id);persist()}}
-function sum(a,k){return a.reduce((s,x)=>s+(+x[k]||0),0)}function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function row(title,sub,value,type,id){return `<div class="entry"><div><b>${esc(title)}</b><div class="muted">${esc(sub)}</div></div><div style="text-align:right"><b>${money(value)}</b><br><button class="danger" style="padding:6px;font-size:11px" onclick="remove('${type}',${id})">Eliminar</button></div></div>`}
-function render(){let t=today(),m=t.slice(0,7),s=db.sales.filter(x=>x.date===t),e=db.expenses.filter(x=>x.date===t),ms=db.sales.filter(x=>x.date.startsWith(m)),me=db.expenses.filter(x=>x.date.startsWith(m)),S=sum(s,'total'),E=sum(e,'amount'),MS=sum(ms,'total'),ME=sum(me,'amount'),AS=sum(db.sales,'total'),AE=sum(db.expenses,'amount');$('todaySales').textContent=money(S);$('todayBalance').textContent=money(S-E);$('monthSales').textContent=money(MS);$('monthExpenses').textContent=money(ME);$('monthBalance').textContent=money(MS-ME);$('allSales').textContent=money(AS);$('allExpenses').textContent=money(AE);$('allBalance').textContent=money(AS-AE);$('salesList').innerHTML=db.sales.length?db.sales.map(x=>row(x.product,`${x.date} · ${x.qty} × ${money(x.price)} · ${x.payment}`,x.total,'sales',x.id)).join(''):'<div class="empty">Aún no hay ventas.</div>';$('expensesList').innerHTML=db.expenses.length?db.expenses.map(x=>row(x.name,`${x.date} · ${x.category}`,x.amount,'expenses',x.id)).join(''):'<div class="empty">Aún no hay gastos.</div>';$('productsList').innerHTML=db.products.length?db.products.map(x=>row(x.name,`${x.qty} unidades · Costo ${money(x.cost)}`,x.qty*x.cost,'products',x.id)).join(''):'<div class="empty">Aún no hay productos.</div>';let recent=[...db.sales.map(x=>({...x,k:'Venta',n:x.product,v:x.total})),...db.expenses.map(x=>({...x,k:'Gasto',n:x.name,v:x.amount}))].sort((a,b)=>b.id-a.id).slice(0,5);$('recent').innerHTML=recent.length?recent.map(x=>`<div class="entry"><span>${x.k}: ${esc(x.n)}<div class="muted">${x.date}</div></span><b>${money(x.v)}</b></div>`).join(''):'Todavía no hay movimientos.'}
-function dl(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}function backup(){dl(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),'urban-respaldo-'+today()+'.json')}function restore(){let f=$('restoreFile').files[0];if(!f){alert('Selecciona un respaldo.');return}let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.sales)||!Array.isArray(x.expenses)||!Array.isArray(x.products))throw 0;if(confirm('Esto reemplaza los datos actuales. ¿Continuar?')){db=x;persist();alert('Respaldo restaurado.')}}catch(e){alert('Archivo no válido.')}};r.readAsText(f)}function csv(){let rows=[['Tipo','Fecha','Concepto','Categoría/pago','Cantidad','Valor unitario','Total'],...db.sales.map(x=>['Venta',x.date,x.product,x.payment,x.qty,x.price,x.total]),...db.expenses.map(x=>['Gasto',x.date,x.name,x.category,'','',x.amount])];let s=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\n');dl(new Blob(['\ufeff'+s],{type:'text/csv;charset=utf-8'}),'urban-movimientos-'+today()+'.csv')}
-if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});render();
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+const SUPABASE_URL = 'https://lshekuakqnukewpqxrdg.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_JB7GgzRrSaMcCjS3zoaKqA_iq3xbHFd';
+const APP_PIN = '1425';
+
+const K = 'urban_app_v1';
+const PIN_K = 'urban_pin_ok_v1';
+let db = JSON.parse(localStorage.getItem(K) || '{"sales":[],"expenses":[],"products":[]}');
+const cloudReady = SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY.length > 20;
+const sb = cloudReady ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+const $ = id => document.getElementById(id);
+const today = () => new Date().toLocaleDateString('en-CA');
+const money = n => new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(n || 0);
+
+$('sd').value = today();
+$('ed').value = today();
+$('sp').addEventListener('change', () => {
+  const o = $('sp').selectedOptions[0];
+  $('sv').value = o?.dataset.price || '';
+});
+
+function checkLock() {
+  $('lockScreen').style.display = sessionStorage.getItem(PIN_K) === '1' ? 'none' : 'flex';
+}
+window.unlockApp = function() {
+  if ($('pinInput').value.trim() === APP_PIN) {
+    sessionStorage.setItem(PIN_K, '1');
+    $('pinInput').value = '';
+    $('pinMsg').textContent = '';
+    checkLock();
+    pullCloud();
+  } else {
+    $('pinMsg').textContent = 'PIN incorrecto.';
+  }
+};
+window.lockApp = function() {
+  sessionStorage.removeItem(PIN_K);
+  checkLock();
+};
+
+function setStatus(txt) {
+  $('syncStatus').textContent = txt;
+}
+
+function saveLocal() {
+  localStorage.setItem(K, JSON.stringify(db));
+  render();
+}
+
+window.show = function(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === id));
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.p === id));
+  render();
+  scrollTo(0, 0);
+};
+
+async function pullCloud() {
+  if (!sb) { setStatus('Modo local'); return; }
+  setStatus('Sincronizando...');
+  const [sRes, eRes, pRes] = await Promise.all([
+    sb.from('sales').select('*').order('id', { ascending: false }),
+    sb.from('expenses').select('*').order('id', { ascending: false }),
+    sb.from('products').select('*').order('id', { ascending: true })
+  ]);
+  if (!sRes.error && !eRes.error && !pRes.error) {
+    db = {
+      sales: sRes.data || [],
+      expenses: eRes.data || [],
+      products: pRes.data || []
+    };
+    saveLocal();
+    setStatus('En vivo');
+  } else {
+    setStatus('Local / Revisar BD');
+  }
+}
+
+window.addSale = async function() {
+  const product = $('sp').value.trim().replace('|', ' · ');
+  const qty = +$('sq').value;
+  const price = +$('sv').value;
+  const by = $('sby').value.trim() || 'Equipo';
+  if (!product || qty < 1 || !$('sv').value) { alert('Completa producto, cantidad y precio.'); return; }
+  const item = {
+    id: Date.now(),
+    product,
+    qty,
+    price,
+    total: qty * price,
+    payment: $('pay').value,
+    date: $('sd').value || today(),
+    registered_by: by
+  };
+  db.sales.unshift(item);
+  $('sp').value = ''; $('sq').value = 1; $('sv').value = '';
+  saveLocal();
+  if (sb) {
+    const { error } = await sb.from('sales').insert(item);
+    if (error) alert('Guardado local, pero hubo error en la nube: ' + error.message);
+    else await pullCloud();
+  }
+  alert('Venta guardada.');
+};
+
+window.addExpense = async function() {
+  const name = $('en').value.trim();
+  const amount = +$('ev').value;
+  const by = $('eby').value.trim() || 'Equipo';
+  if (!name || !$('ev').value) { alert('Completa descripción y valor.'); return; }
+  const item = {
+    id: Date.now(),
+    name,
+    category: $('ec').value,
+    amount,
+    date: $('ed').value || today(),
+    registered_by: by
+  };
+  db.expenses.unshift(item);
+  $('en').value = ''; $('ev').value = '';
+  saveLocal();
+  if (sb) {
+    const { error } = await sb.from('expenses').insert(item);
+    if (error) alert('Guardado local, pero hubo error en la nube: ' + error.message);
+    else await pullCloud();
+  }
+  alert('Gasto guardado.');
+};
+
+window.addProduct = async function() {
+  const name = $('pn').value.trim();
+  const qty = +$('pq').value;
+  const cost = +$('pc').value;
+  if (!name || !$('pq').value) { alert('Completa producto y existencias.'); return; }
+  const item = { id: Date.now(), name, qty, cost };
+  db.products.push(item);
+  $('pn').value = ''; $('pq').value = ''; $('pc').value = '';
+  saveLocal();
+  if (sb) {
+    const { error } = await sb.from('products').insert(item);
+    if (error) alert('Guardado local, pero hubo error en la nube: ' + error.message);
+    else await pullCloud();
+  }
+};
+
+window.remove = async function(type, id) {
+  if (!confirm('¿Eliminar este registro?')) return;
+  db[type] = db[type].filter(x => x.id !== id);
+  saveLocal();
+  if (sb) {
+    const { error } = await sb.from(type).delete().eq('id', id);
+    if (error) alert('Eliminado localmente, pero hubo error en la nube: ' + error.message);
+    else await pullCloud();
+  }
+};
+
+function sum(a, k) { return a.reduce((s, x) => s + (+x[k] || 0), 0); }
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function row(title, sub, value, type, id) {
+  return `<div class="entry"><div><b>${esc(title)}</b><div class="muted">${esc(sub)}</div></div><div style="text-align:right"><b>${money(value)}</b><br><button class="danger" style="padding:6px;font-size:11px" onclick="remove('${type}',${id})">Eliminar</button></div></div>`;
+}
+
+function render() {
+  const t = today(), m = t.slice(0, 7);
+  const s = db.sales.filter(x => x.date === t), e = db.expenses.filter(x => x.date === t);
+  const ms = db.sales.filter(x => x.date.startsWith(m)), me = db.expenses.filter(x => x.date.startsWith(m));
+  const S = sum(s, 'total'), E = sum(e, 'amount'), MS = sum(ms, 'total'), ME = sum(me, 'amount'), AS = sum(db.sales, 'total'), AE = sum(db.expenses, 'amount');
+  $('todaySales').textContent = money(S);
+  $('todayBalance').textContent = money(S - E);
+  $('monthSales').textContent = money(MS);
+  $('monthExpenses').textContent = money(ME);
+  $('monthBalance').textContent = money(MS - ME);
+  $('allSales').textContent = money(AS);
+  $('allExpenses').textContent = money(AE);
+  $('allBalance').textContent = money(AS - AE);
+  $('salesList').innerHTML = db.sales.length ? db.sales.map(x => row(x.product, `${x.date} · ${x.qty} × ${money(x.price)} · ${x.payment}${x.registered_by ? ' · ' + x.registered_by : ''}`, x.total, 'sales', x.id)).join('') : '<div class="empty">Aún no hay ventas.</div>';
+  $('expensesList').innerHTML = db.expenses.length ? db.expenses.map(x => row(x.name, `${x.date} · ${x.category}${x.registered_by ? ' · ' + x.registered_by : ''}`, x.amount, 'expenses', x.id)).join('') : '<div class="empty">Aún no hay gastos.</div>';
+  $('productsList').innerHTML = db.products.length ? db.products.map(x => row(x.name, `${x.qty} unidades · Costo ${money(x.cost)}`, x.qty * x.cost, 'products', x.id)).join('') : '<div class="empty">Aún no hay productos.</div>';
+  const recent = [
+    ...db.sales.map(x => ({ ...x, k: 'Venta', n: x.product, v: x.total })),
+    ...db.expenses.map(x => ({ ...x, k: 'Gasto', n: x.name, v: x.amount }))
+  ].sort((a, b) => b.id - a.id).slice(0, 5);
+  $('recent').innerHTML = recent.length ? recent.map(x => `<div class="entry"><span>${x.k}: ${esc(x.n)}<div class="muted">${x.date}${x.registered_by ? ' · ' + esc(x.registered_by) : ''}</div></span><b>${money(x.v)}</b></div>`).join('') : 'Todavía no hay movimientos.';
+}
+
+function dl(blob, name) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+window.backup = () => dl(new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }), 'urban-respaldo-' + today() + '.json');
+window.restore = function() {
+  const f = $('restoreFile').files[0];
+  if (!f) { alert('Selecciona un respaldo.'); return; }
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const x = JSON.parse(r.result);
+      if (!Array.isArray(x.sales) || !Array.isArray(x.expenses) || !Array.isArray(x.products)) throw 0;
+      if (confirm('Esto reemplaza los datos actuales. ¿Continuar?')) {
+        db = x;
+        saveLocal();
+        alert('Respaldo restaurado.');
+      }
+    } catch { alert('Archivo no válido.'); }
+  };
+  r.readAsText(f);
+};
+window.csv = function() {
+  const rows = [
+    ['Tipo', 'Fecha', 'Concepto', 'Categoría/pago', 'Cantidad', 'Valor unitario', 'Total', 'Registrado por'],
+    ...db.sales.map(x => ['Venta', x.date, x.product, x.payment, x.qty, x.price, x.total, x.registered_by || '']),
+    ...db.expenses.map(x => ['Gasto', x.date, x.name, x.category, '', '', x.amount, x.registered_by || ''])
+  ];
+  const s = rows.map(r => r.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(';')).join('\n');
+  dl(new Blob(['\ufeff' + s], { type: 'text/csv;charset=utf-8' }), 'urban-movimientos-' + today() + '.csv');
+};
+
+if (sb) {
+  sb.channel('urban-live')
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'sales' }, () => pullCloud())
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'expenses' }, () => pullCloud())
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'products' }, () => pullCloud())
+    .subscribe(status => { if (status === 'SUBSCRIBED') setStatus('En vivo'); });
+}
+
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+checkLock();
+render();
+pullCloud();
 </script></body></html>
+
